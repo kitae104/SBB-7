@@ -31,7 +31,8 @@ public class QuestionService {
 
 //    Page<Question> questionList = questionRepository.findAll(pageable);
     Specification<Question> specification = search(keyword); // 검색 수행
-    Page<Question> questionList = questionRepository.findAll(specification, pageable);
+//    Page<Question> questionList = questionRepository.findAll(specification, pageable);
+    Page<Question> questionList = questionRepository.findAllByKeyword(keyword, pageable);
 
     return questionList;
   }
